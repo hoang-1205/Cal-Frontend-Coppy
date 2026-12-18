@@ -1,0 +1,47 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-weight: $fw-medium;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  transition: background $duration-fast, color $duration-fast, box-shadow $duration-fast, transform $duration-fast $ease-out;
+  @include focus-ring;
+
+  &:active { transform: scale(0.97); }
+
+  &__label { display: inline-flex; align-items: center; gap: $space-2; }
+  &__icon { transition: transform $duration-base $ease-out; }
+  &:hover &__icon { transform: translateX(3px); }
+
+  &--sm { font-size: $fs-sm; padding: $space-2 $space-3; }
+  &--md { font-size: $fs-sm; padding: 0.625rem $space-4; }
+  &--lg { font-size: $fs-md; padding: $space-3 $space-6; }
+
+  &--primary {
+    background: $color-primary;
+    color: $color-on-primary;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3);
+    &:hover { background: $color-primary-hover; }
+  }
+  &--secondary {
+    background: $color-surface;
+    color: $color-text;
+    box-shadow: 0 0 0 1px $color-border, $shadow-sm;
+    &:hover { background: $color-surface-muted; box-shadow: 0 0 0 1px $color-border-strong, $shadow-sm; }
+  }
+  &--ghost {
+    color: $color-text;
+    &:hover { background: rgba(0, 0, 0, 0.05); }
+  }
+  &--light {
+    background: $color-surface;
+    color: $color-text;
+    &:hover { background: #e9e9e9; }
+  }
+  &--block { width: 100%; }
+}

@@ -1,0 +1,32 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  max-width: 720px;
+  margin-bottom: $space-10;
+  @include respond-up('lg') { margin-bottom: $space-16; }
+
+  &--center { align-items: center; text-align: center; margin-inline: auto; }
+  &--left { align-items: flex-start; text-align: left; }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-3;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    border-radius: $radius-full;
+    background: $color-surface;
+    box-shadow: 0 0 0 1px $color-border;
+  }
+  &__title { @include heading-display($fs-3xl, $fs-5xl); }
+  &__description { color: $color-text-muted; font-size: $fs-md; @include respond-up('md') { font-size: $fs-lg; } }
+
+  &--dark &__badge { background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); color: #fff; }
+  &--dark &__title { color: #fff; }
+  &--dark &__description { color: rgba(255, 255, 255, 0.65); }
+}

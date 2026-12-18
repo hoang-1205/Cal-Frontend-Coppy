@@ -1,0 +1,107 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes priceIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pricing {
+  @include section-padding;
+  background: $color-surface;
+  border-block: 1px solid $color-border;
+
+  &__inner { @include container; }
+
+  &__toggle {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    margin: (-$space-6) auto $space-10;
+    padding: 4px;
+    border-radius: $radius-full;
+    background: $color-bg;
+    box-shadow: inset 0 0 0 1px $color-border;
+    button {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: $space-2;
+      padding: $space-2 $space-4;
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+      color: $color-text-muted;
+      border-radius: $radius-full;
+      transition: color $duration-base;
+    }
+  }
+  &__toggle-btn--active { color: $color-text !important; }
+  &__toggle-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: $radius-full;
+    background: #fff;
+    box-shadow: $shadow-md;
+    transition: transform 400ms $ease-out;
+    &--right { transform: translateX(100%); }
+  }
+  &__save { font-size: $fs-xs; color: $color-success; font-weight: $fw-semibold; }
+
+  &__grid {
+    display: grid;
+    gap: $space-5;
+    @include respond-up('md') { grid-template-columns: repeat(2, 1fr); }
+    @include respond-up('xl') { grid-template-columns: repeat(4, 1fr); }
+  }
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: $space-6;
+    border-radius: $radius-lg;
+    background: $color-bg;
+    box-shadow: inset 0 0 0 1px $color-border;
+    transition: transform $duration-base $ease-out, box-shadow $duration-base;
+    &:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px $color-border-strong, $shadow-lg; }
+
+    &--popular {
+      background: $color-dark;
+      color: #fff;
+      box-shadow: $shadow-lg;
+      &:hover { box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35); }
+    }
+  }
+  &__badge {
+    position: absolute;
+    top: $space-6;
+    right: $space-6;
+    padding: 2px $space-2;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    border-radius: $radius-full;
+    background: rgba(255, 255, 255, 0.15);
+  }
+  &__name { font-family: $font-display; font-size: $fs-xl; }
+  &__desc { margin-top: $space-1; font-size: $fs-sm; color: $color-text-muted; }
+  &__card--popular &__desc, &__card--popular &__price span { color: rgba(255, 255, 255, 0.6); }
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: $space-1;
+    margin-block: $space-6;
+    span { font-size: $fs-sm; color: $color-text-muted; }
+  }
+  &__amount { font-family: $font-display; font-size: $fs-4xl; line-height: 1; animation: priceIn 400ms $ease-out; }
+  &__features {
+    display: grid;
+    gap: $space-3;
+    margin-top: $space-6;
+    font-size: $fs-sm;
+    li { display: flex; align-items: center; gap: $space-2; }
+    svg { flex-shrink: 0; color: $color-success; }
+  }
+}

@@ -1,1 +1,18 @@
-# Cal-Frontend-Coppy
+# Calio – trang đặt lịch lấy cảm hứng từ Cal.com
+
+React + Vite + SCSS Modules. Mỗi khu vực là một component, class đặt theo BEM.
+
+## Chạy
+```bash
+npm install
+npm run dev      # mở http://localhost:5173
+npm run build    # bản production trong dist/
+```
+
+## Cấu trúc
+- `src/styles/_variables.scss`: design tokens (màu, chữ, khoảng cách, bo góc, bóng, chuyển động, breakpoint)
+- `src/styles/_mixins.scss`: mixin responsive (`respond-up`, `respond-down`, `mobile`, `tablet`, `desktop`), `container`, `card`, `hover-lift`...
+- `src/hooks/useReveal.js`: hiệu ứng hiện dần khi cuộn (thêm `data-reveal` vào phần tử)
+- `src/components/<Tên>/<Tên>.jsx` + `<Tên>.module.scss`: AnnouncementBar, Navbar, Hero, BookingWidget, LogoCloud, HowItWorks, Features, Benefits, CustomerStories, Pricing, Faq, Developers, CallToAction, Footer, cùng Button, Icon, SectionHeader dùng chung.
+
+Breakpoint: điện thoại < 768px, máy tính bảng 768–1023px, máy tính ≥ 1024px.

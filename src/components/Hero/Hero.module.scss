@@ -1,0 +1,124 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($color-success, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba($color-success, 0); }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: $space-12 $space-16;
+  @include respond-up('lg') { padding-block: $space-16 $space-24; }
+
+  &__glow {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    width: 900px;
+    height: 600px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), transparent);
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    display: grid;
+    gap: $space-12;
+    align-items: center;
+    @include respond-up('lg') { grid-template-columns: 1fr 1.15fr; gap: $space-16; }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    @include desktop { align-items: flex-start; text-align: left; }
+  }
+
+  &__animate {
+    opacity: 0;
+    animation: heroIn 900ms $ease-out forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-3;
+    margin-bottom: $space-6;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    border-radius: $radius-full;
+    background: $color-surface;
+    box-shadow: 0 0 0 1px $color-border, $shadow-sm;
+    transition: box-shadow $duration-fast;
+    &:hover { box-shadow: 0 0 0 1px $color-border-strong, $shadow-md; }
+  }
+  &__pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color-success;
+    animation: pulse 2s infinite;
+  }
+
+  &__title {
+    @include heading-display(2.5rem, $fs-6xl);
+    max-width: 14ch;
+    @include respond-up('md') { font-size: 3.5rem; }
+    @include desktop { font-size: $fs-6xl; }
+  }
+  &__subtitle {
+    margin-top: $space-5;
+    max-width: 46ch;
+    color: $color-text-muted;
+    font-size: $fs-md;
+    @include respond-up('md') { font-size: $fs-lg; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    width: 100%;
+    margin-top: $space-8;
+    @include respond-up('sm') { flex-direction: row; width: auto; }
+    > * { justify-content: center; }
+  }
+  &__google-logo {
+    @include flex-center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    color: #4285f4;
+    font-weight: $fw-bold;
+    font-size: $fs-xs;
+  }
+  &__note { margin-top: $space-3; font-size: $fs-xs; color: $color-text-subtle; }
+
+  &__ratings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-6;
+    margin-top: $space-10;
+    padding-top: $space-6;
+    border-top: 1px solid $color-border;
+  }
+  &__rating { display: flex; flex-direction: column; gap: $space-1; align-items: center; @include desktop { align-items: flex-start; } }
+  &__rating-stars { display: flex; gap: 2px; color: #f59e0b; }
+  &__rating-name { font-size: $fs-xs; font-weight: $fw-semibold; color: $color-text-muted; }
+
+  &__visual { min-width: 0; }
+}

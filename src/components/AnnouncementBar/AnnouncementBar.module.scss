@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.announcement-bar {
+  position: relative;
+  @include flex-center;
+  padding: $space-2 $space-10;
+  background: $color-dark;
+  color: #fff;
+  font-size: $fs-xs;
+  @include respond-up('md') { font-size: $fs-sm; }
+
+  &__link { display: inline-flex; align-items: center; gap: $space-2; }
+  &__tag {
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+    background: rgba(255, 255, 255, 0.15);
+    font-weight: $fw-semibold;
+    flex-shrink: 0;
+  }
+  &__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 62vw;
+  }
+  &__arrow { transition: transform $duration-base $ease-out; flex-shrink: 0; }
+  &__link:hover &__arrow { transform: translateX(4px); }
+  &__link:hover &__text { text-decoration: underline; text-underline-offset: 3px; }
+
+  &__close {
+    position: absolute;
+    right: $space-3;
+    opacity: 0.6;
+    transition: opacity $duration-fast;
+    &:hover { opacity: 1; }
+  }
+}

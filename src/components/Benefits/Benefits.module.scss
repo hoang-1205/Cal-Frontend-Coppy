@@ -1,0 +1,35 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.benefits {
+  @include section-padding;
+
+  &__inner { @include container; }
+  &__grid {
+    display: grid;
+    gap: $space-5;
+    @include respond-up('md') { grid-template-columns: repeat(2, 1fr); }
+  }
+  &__card {
+    @include card;
+    @include hover-lift;
+    padding: $space-6;
+    @include respond-up('lg') { padding: $space-8; }
+  }
+  &__head { display: flex; justify-content: space-between; align-items: flex-start; gap: $space-4; }
+  &__icon {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-md;
+    background: $color-primary;
+    color: #fff;
+  }
+  &__stat {
+    text-align: right;
+    strong { display: block; font-family: $font-display; font-size: $fs-2xl; line-height: 1; }
+    span { font-size: $fs-xs; color: $color-text-muted; }
+  }
+  &__title { margin-top: $space-6; font-family: $font-display; font-size: $fs-xl; @include respond-up('lg') { font-size: $fs-2xl; } }
+  &__desc { margin-top: $space-2; color: $color-text-muted; font-size: $fs-sm; @include respond-up('md') { font-size: $fs-md; } }
+}

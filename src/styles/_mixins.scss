@@ -1,0 +1,70 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first: styles apply from this breakpoint up
+@mixin respond-up($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Styles apply below this breakpoint
+@mixin respond-down($bp) {
+  @media (max-width: map.get($breakpoints, $bp) - 0.02px) {
+    @content;
+  }
+}
+
+@mixin mobile { @include respond-down('md') { @content; } }
+@mixin tablet { @media (min-width: map.get($breakpoints, 'md')) and (max-width: map.get($breakpoints, 'lg') - 0.02px) { @content; } }
+@mixin desktop { @include respond-up('lg') { @content; } }
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $space-5;
+  @include respond-up('md') { padding-inline: $space-8; }
+}
+
+@mixin section-padding {
+  padding-block: $space-16;
+  @include respond-up('md') { padding-block: $space-20; }
+  @include respond-up('lg') { padding-block: $space-24; }
+}
+
+@mixin heading-display($size-mobile: $fs-3xl, $size-desktop: $fs-5xl) {
+  font-family: $font-display;
+  font-weight: $fw-semibold;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: $size-mobile;
+  @include respond-up('lg') { font-size: $size-desktop; }
+}
+
+@mixin card {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+@mixin hover-lift {
+  transition: transform $duration-base $ease-out, box-shadow $duration-base $ease-out;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

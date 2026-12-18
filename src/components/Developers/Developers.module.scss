@@ -1,0 +1,75 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.developers {
+  @include section-padding;
+  background: $color-dark;
+  color: #fff;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  &__inner { @include container; }
+  &__layout {
+    display: grid;
+    gap: $space-6;
+    @include respond-up('lg') { grid-template-columns: 1.2fr 1fr; gap: $space-10; }
+  }
+
+  &__code {
+    border-radius: $radius-lg;
+    background: $color-dark-soft;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    pre {
+      padding: $space-5;
+      overflow-x: auto;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      font-size: $fs-xs;
+      line-height: 1.8;
+      @include respond-up('md') { font-size: $fs-sm; }
+    }
+  }
+  &__code-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: $space-3 $space-4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+    span:nth-child(1) { background: #ff5f57; }
+    span:nth-child(2) { background: #febc2e; }
+    span:nth-child(3) { background: #28c840; }
+    em { margin-left: $space-3; font-style: normal; font-size: $fs-xs; color: rgba(255, 255, 255, 0.5); }
+  }
+  &__token--k { color: #c084fc; }
+  &__token--f { color: #60a5fa; }
+  &__token--s { color: #86efac; }
+  &__token--n { color: #fdba74; }
+  &__token--t { color: #e5e7eb; }
+  &__cursor { display: inline-block; width: 8px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: #fff; animation: blink 1s steps(1) infinite; }
+
+  &__links {
+    display: grid;
+    gap: $space-3;
+    @include respond-up('sm') { grid-template-columns: repeat(2, 1fr); }
+    @include respond-up('lg') { grid-template-columns: 1fr; }
+  }
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding: $space-4;
+    border-radius: $radius-md;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: background $duration-base, box-shadow $duration-base;
+    > span { flex: 1; }
+    strong { display: block; font-size: $fs-sm; }
+    small { font-size: $fs-xs; color: rgba(255, 255, 255, 0.55); }
+    &:hover { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+  }
+  &__arrow { opacity: 0.4; transition: transform $duration-base $ease-out, opacity $duration-base; }
+  &__link:hover &__arrow { transform: translateX(4px); opacity: 1; }
+}

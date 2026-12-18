@@ -1,0 +1,56 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.faq {
+  @include section-padding;
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: $space-8;
+    @include respond-up('lg') { grid-template-columns: 1fr 1.6fr; gap: $space-16; align-items: start; }
+  }
+  &__list { display: grid; gap: $space-3; }
+  &__item {
+    @include card;
+    transition: box-shadow $duration-base;
+    &:hover { box-shadow: $shadow-card, $shadow-md; }
+  }
+  &__question {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    padding: $space-5;
+    text-align: left;
+    font-weight: $fw-semibold;
+    @include focus-ring;
+    border-radius: $radius-lg;
+  }
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $color-bg;
+    transition: transform 350ms $ease-out, background $duration-base, color $duration-base;
+  }
+  &__item--open &__icon { transform: rotate(45deg); background: $color-primary; color: #fff; }
+  &__answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 400ms $ease-out;
+    > div { overflow: hidden; }
+    p {
+      padding: 0 $space-5 $space-5;
+      color: $color-text-muted;
+      font-size: $fs-sm;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 300ms, transform 400ms $ease-out;
+    }
+  }
+  &__item--open &__answer { grid-template-rows: 1fr; p { opacity: 1; transform: none; } }
+}

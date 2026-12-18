@@ -1,0 +1,148 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(70px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(70px) rotate(-360deg); }
+}
+@keyframes toggle {
+  0%, 30% { background: $color-border-strong; }
+  40%, 100% { background: $color-primary; }
+}
+@keyframes knob {
+  0%, 30% { transform: translateX(0); }
+  40%, 100% { transform: translateX(12px); }
+}
+@keyframes talk {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.how-it-works {
+  @include section-padding;
+
+  &__inner { @include container; }
+
+  &__grid {
+    display: grid;
+    gap: $space-5;
+    @include respond-up('md') { grid-template-columns: repeat(2, 1fr); }
+    @include respond-up('lg') { grid-template-columns: repeat(3, 1fr); }
+  }
+  &__card {
+    @include card;
+    @include hover-lift;
+    display: flex;
+    flex-direction: column;
+    padding: $space-6;
+    &:last-child { @include tablet { grid-column: span 2; } }
+  }
+  &__number {
+    align-self: flex-start;
+    padding: 2px $space-2;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    box-shadow: inset 0 0 0 1px $color-border;
+  }
+  &__title { margin-top: $space-4; font-family: $font-display; font-size: $fs-xl; font-weight: $fw-semibold; }
+  &__desc { margin-top: $space-2; color: $color-text-muted; font-size: $fs-sm; }
+  &__visual {
+    margin-top: $space-6;
+    height: 200px;
+    border-radius: $radius-md;
+    background: $color-surface-muted;
+    box-shadow: inset 0 0 0 1px $color-border;
+    @include flex-center;
+    overflow: hidden;
+    background-image: radial-gradient($color-border 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  // Visual 1: orbiting calendars
+  &__orbit { position: relative; width: 180px; height: 180px; @include flex-center; }
+  &__center {
+    @include flex-center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: $color-primary;
+    color: #fff;
+    font-family: $font-display;
+    font-size: $fs-sm;
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.04), 0 0 0 20px rgba(0, 0, 0, 0.03);
+  }
+  &__planet {
+    position: absolute;
+    @include flex-center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: $shadow-md, 0 0 0 1px $color-border;
+    animation: orbit 12s linear infinite;
+    animation-delay: calc(var(--i) * -3s);
+  }
+
+  // Visual 2: availability toggles
+  &__availability { display: grid; gap: $space-2; width: 80%; }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-2;
+    font-size: $fs-xs;
+    background: #fff;
+    border-radius: $radius-sm;
+    box-shadow: 0 0 0 1px $color-border;
+    color: $color-text-muted;
+  }
+  &__switch {
+    position: relative;
+    width: 26px;
+    height: 14px;
+    border-radius: $radius-full;
+    animation: toggle 4s $ease-out infinite;
+    animation-delay: calc(var(--i) * 200ms);
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      animation: knob 4s $ease-out infinite;
+      animation-delay: calc(var(--i) * 200ms);
+    }
+  }
+  &__dayname { width: 22px; font-weight: $fw-semibold; color: $color-text; }
+  &__time { padding: 0 $space-1; border-radius: 4px; background: $color-bg; }
+
+  // Visual 3: meeting
+  &__meeting { width: 78%; }
+  &__screen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+    padding: $space-2;
+    background: $color-dark;
+    border-radius: $radius-md;
+  }
+  &__face {
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-sm;
+    background: radial-gradient(circle at 50% 40%, #9ca3af 18%, transparent 19%), radial-gradient(ellipse at 50% 100%, #9ca3af 35%, transparent 36%), $color-dark-soft;
+    animation: talk 2.4s ease-in-out infinite;
+    &:last-child { animation-delay: 1.2s; }
+  }
+  &__controls {
+    display: flex;
+    justify-content: center;
+    gap: $space-2;
+    margin-top: $space-2;
+    span { @include flex-center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px $color-border; }
+  }
+}

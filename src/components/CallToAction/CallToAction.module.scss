@@ -1,0 +1,47 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes shine {
+  from { transform: translateX(-100%) rotate(12deg); }
+  to { transform: translateX(250%) rotate(12deg); }
+}
+
+.call-to-action {
+  @include section-padding;
+
+  &__inner { @include container; }
+  &__box {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $space-12 $space-6;
+    border-radius: $radius-xl;
+    background: linear-gradient(160deg, #1f1f22, $color-dark 60%);
+    color: #fff;
+    @include respond-up('lg') { padding: $space-20 $space-12; }
+  }
+  &__shine {
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 30%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: shine 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  &__title { @include heading-display($fs-3xl, $fs-5xl); max-width: 18ch; }
+  &__text { margin-top: $space-4; color: rgba(255, 255, 255, 0.65); }
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-8;
+    width: 100%;
+    @include respond-up('sm') { flex-direction: row; width: auto; }
+  }
+  &__ghost { color: #fff !important; &:hover { background: rgba(255, 255, 255, 0.1) !important; } }
+}
