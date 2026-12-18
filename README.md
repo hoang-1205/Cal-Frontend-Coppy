@@ -17,13 +17,12 @@ npm run build    # bản production trong dist/
 
 Breakpoint: điện thoại < 768px, máy tính bảng 768–1023px, máy tính ≥ 1024px.
 
-## Publish on GitHub Pages
+## Publish on GitHub Pages (Deploy from a branch)
 
-1. Upload the source including `.github/workflows/deploy.yml` and `vite.config.js` to the `main` (or `master`) branch of `hoang-1205/Cal-Frontend-Coppy`.
-2. In the repository, open Settings → Pages → Build and deployment → Source and select **GitHub Actions**.
-3. Open Actions → Deploy to GitHub Pages → Run workflow (or push another commit).
-4. Wait for both build and deploy jobs to succeed, then open https://hoang-1205.github.io/Cal-Frontend-Coppy/.
+1. Run `npm run build:pages` after editing the source.
+2. Upload or commit the complete `docs` directory (including `docs/assets`) to `main`.
+3. Disable the old `Deploy to GitHub Pages` workflow in GitHub Actions to avoid conflicting deployments. The local workflow now supports manual runs only.
+4. In Settings → Pages choose Deploy from a branch, branch `main`, folder `/docs`, then Save.
+5. Visit https://hoang-1205.github.io/Cal-Frontend-Coppy/ after deployment completes.
 
-Do not publish the root source directory using “Deploy from a branch”: its index.html references JSX that needs Vite compilation. The workflow publishes only `dist` and applies the repository base path. There is no need to commit node_modules or dist.
-
-Local production check: `npm run build`, then `npm run preview` and visit http://localhost:4173/Cal-Frontend-Coppy/.
+Do not choose `/ (root)`: the root index.html is the development entry point. Rebuild and upload docs whenever the source changes. Keep package.json and scripts/pages-marker.mjs together for the build:pages command.
